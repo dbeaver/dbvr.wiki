@@ -1,0 +1,74 @@
+nav:
+  - Getting started:
+    - Guides & Tutorials: index.md
+    - Installation: Installation.md
+    - License management: License-Management.md
+    - Cheat sheet: Cheat-Sheet.md
+    - Setting up dbvr with DBeaver: Setting-Up-dbvr-with-DBeaver.md
+  - Reference: Reference.md
+  - Commands:
+    - import-license: import-license.md
+    - list-license: list-license.md
+    - delete-license: delete-license.md
+    - secret-manager:
+      - secret-manager: secret-manager.md
+      - secret-manager create: secret-manager-create.md
+      - secret-manager update: secret-manager-update.md
+      - secret-manager delete: secret-manager-delete.md
+      - secret-manager list: secret-manager-list.md
+      - secret-manager view: secret-manager-view.md
+    - datasource:
+      - datasource: datasource.md
+      - datasource create: datasource-create.md
+      - datasource update: datasource-update.md
+      - datasource delete: datasource-delete.md
+      - datasource list: datasource-list.md
+      - datasource view: datasource-view.md
+      - datasource move: datasource-move.md
+    - driver:
+      - driver: driver.md
+      - driver list: driver-list.md
+    - project:
+      - project: project.md
+      - project list: project-list.md
+      - project create: project-create.md
+      - project delete: project-delete.md
+      - project rename: project-rename.md
+      - project default: project-default.md
+    - cloud:
+      - cloud: cloud.md
+      - cloud list: cloud-list.md
+      - cloud test: cloud-test.md
+    - mcp:
+      - mcp: mcp.md
+      - mcp start: mcp-start.md
+      - mcp configuration: mcp-configuration.md
+    - sql: sql.md
+    - meta:
+      - meta: meta.md
+      - meta database:
+        - meta database: meta-database.md
+        - meta database list: meta-database-list.md
+        - meta database ddl: meta-database-ddl.md
+      - meta schema:
+        - meta schema: meta-schema.md
+        - meta schema list: meta-schema-list.md
+        - meta schema ddl: meta-schema-ddl.md
+      - meta table:
+        - meta table: meta-table.md
+        - meta table list: meta-table-list.md
+        - meta table ddl: meta-table-ddl.md
+    - auth-models: auth-models.md
+    - network-handlers: network-handlers.md
+  - Connection options: Connection-Options.md
+  - Databases support: Supported-Databases.md
+  - Administration:
+    - Workspace location: Workspace-Location.md
+    - Configuration files: Configuration-Files.md
+    - Driver management: Driver-Management.md
+    - Secret Management:
+      - Secret requirements: Secret-Requirements.md
+      - Secret provider setup example: Secret-Provider-Setup-Example.md
+    - Log files: Log-Files.md
+    - Configure Cloud providers: Configure-Cloud-Providers.md
+  - About dbvr: dbvr.md

@@ -1,0 +1,32 @@
+<!-- DOCTOC SKIP -->
+#### dbvr Documentation
+
+- Getting started
+  - [Installation](Installation)
+  - [License management](License-Management)
+  - [Cheat sheet](Cheat-Sheet)
+  - [Setting up dbvr with DBeaver](Setting-Up-dbvr-with-DBeaver)
+- [Reference](Reference)
+- Commands
+  - [import-license](import-license)
+  - [list-license](list-license) ![](images/commercial.png 'Available only in PRO')
+  - [delete-license](delete-license) ![](images/commercial.png 'Available only in PRO')
+  - [secret-manager](secret-manager) ![](images/commercial.png 'Available only in PRO')
+  - [datasource](datasource)
+  - [driver](driver)
+  - [project](project)
+  - [cloud](cloud) ![](images/commercial.png 'Available only in PRO')
+  - [mcp](mcp) ![](images/commercial.png 'Available only in PRO')
+  - [sql](sql)
+  - [meta](meta)
+  - [auth-models](auth-models)
+  - [network-handlers](network-handlers)
+- [Connection options](Connection-Options)
+- [Databases support](Supported-Databases)
+- Administration
+  - [Workspace location](Workspace-Location)
+  - [Configuration files](Configuration-Files)
+  - [Driver management](Driver-Management)
+  - [Log files](Log-Files)
+  - [Configure Cloud providers](Configure-Cloud-Providers)
+- [About dbvr](dbvr)
