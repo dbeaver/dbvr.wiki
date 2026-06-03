@@ -125,7 +125,7 @@ Organize datasources inside a workspace.
 
 ### Cloud
 
-> **Note**: This feature is available in dbvr Pro only.
+> **Note**: This feature is not available in dbvr Community.
 
 Manage cloud providers.
 
@@ -144,7 +144,7 @@ Inspect supported database drivers.
 
 ### Secret managers
 
-> **Note**: This feature is available in dbvr Pro only.
+> **Note**: This feature is not available in dbvr Community.
 
 Connect to external secrets services to retrieve credentials at runtime.
 
@@ -171,7 +171,7 @@ Create and manage connection definitions.
 
 ### MCP
 
-> **Note**: This feature is available in dbvr Pro only.
+> **Note**: This feature is not available in dbvr Community.
 
 Expose a database connection to AI tools via the Model Context Protocol (MCP).
 

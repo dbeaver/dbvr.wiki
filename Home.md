@@ -14,6 +14,10 @@ and scripts, and importing or exporting data in standard formats. dbvr also expo
 database functionality available through the DBeaver engine, allowing database operations to be executed without a graphical
 interface.
 
+> dbvr is available in two editions: [dbvr](https://dbeaver.com/dbvr/) and [dbvr Community](https://github.com/dbeaver/dbvr).
+> The dbvr Community edition is free and open source. The dbvr edition adds support for additional databases, drivers, and
+> enterprise features. dbvr-only features are marked with ![](images/commercial.png 'Available only in PRO') in the table of contents.
+
 # Table of contents
 
 - ## Getting started

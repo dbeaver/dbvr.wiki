@@ -5,17 +5,17 @@
 - [Download dbvr](#download-dbvr)
 - [Linux installation](#linux-installation)
   - [Debian and RPM packages](#debian-and-rpm-packages)
-  - [Zip archive](#zip-archive)
-- [Windows installer](#windows-installer)
+  - [Tar.gz archive](#tar.gz-archive)
+- [Windows installation](#windows-installation)
 - [macOS installation](#macos-installation)
   - [Add dbvr to PATH](#add-dbvr-to-path)
-- [Activate license](#activate-license)
+- [Import license](#import-license)
 <!-- END doctoc -->
 
 
 dbvr supports the following platforms:
 
-- **Linux**: most modern distributions
+- **Linux**: most modern glibc-based distributions
 - **Windows**: Windows 10 or later
 - **Windows Server**: Windows Server 2016 or later versions
 - **macOS**: macOS 11 or later
@@ -37,12 +37,21 @@ The distribution format depends on the operating system.
     dbvr --version
     ```
 
-### Zip archive
+### Tar.gz archive
 
-To install dbvr manually without using an installer:
+1. Extract the archive:
 
-1. Extract the contents of the archive
-2. Verify the installation
+    ```bash
+    tar -xzf dbvr-*.tar.gz
+    ```
+
+2. Navigate to the extracted directory:
+
+    ```bash
+    cd dbvr-*/
+    ```
+
+3. Verify the installation:
 
     ```
     ./dbvr --version
@@ -50,9 +59,7 @@ To install dbvr manually without using an installer:
 
     > **Tip**: To run `dbvr` from any directory, add its installation directory to PATH. 
 
-## Windows installer
-
-On Windows, dbvr is distributed as an executable.
+## Windows installation
 
 1. Extract or install dbvr
 
@@ -67,11 +74,11 @@ On Windows, dbvr is distributed as an executable.
 ## macOS installation
 
 1. Open the downloaded `.dmg`
-2. Drag **dbvr.app** to the **Applications** folder
+2. Drag **dbvr.app** to **Applications** or another folder of your choice
 3. Verify the installation
 
     ```
-    dbvr --version
+    /Applications/dbvr.app/Contents/MacOS/dbvr --version
     ```
 
     > **Tip**: To run `dbvr` from any directory, add its installation directory to PATH manually, or use the helper
@@ -79,21 +86,17 @@ On Windows, dbvr is distributed as an executable.
 
 ### Add dbvr to PATH
 
-To make `dbvr` available as a regular command, run the helper script once.
+To run `dbvr` from any directory, run the helper script once.
 
-1. Open Terminal
+1. Open a terminal
 2. Run:
 
     ```
     /Applications/dbvr.app/Contents/MacOS/add-dbvr-pro-to-path.sh
     ```
 
-3. Apply changes:
+3. Reload your shell configuration.
 
-    ```
-    source ~/.zshenv
-    ```
-
-## Activate license
+## Import license
 
 After installation, [Import license](License-Management).

@@ -1,6 +1,6 @@
 <!-- frontmatter description="Start a dbvr MCP server to give AI tools access to a database connection." -->
 <!-- META products: [PRO] -->
-> **Note**: This feature is available in dbvr Pro only.
+> **Note**: This feature is not available in dbvr Community.
 <!-- START doctoc -->
 #### Table of contents
 - [Synopsis](#synopsis)

@@ -67,6 +67,7 @@ databases, including relational databases, NoSQL systems, and cloud databases.
 | GaussDB                       | `gaussdb-jdbc`                        |
 | GBase 8s                      | `gbase8s`                             |
 | Gemfire XD                    | `gemfire_xd`                          |
+| GizmoSQL                      | `gizmosql`                            |
 | Google AlloyDB                | `postgres-alloydb-jdbc`               |
 | Google BigQuery               | `google_bigquery_jdbc_simba_pro`      |
 | Google Cloud Bigtable         | `bigtable`                            |
@@ -97,6 +98,7 @@ databases, including relational databases, NoSQL systems, and cloud databases.
 | MariaDB                       | `mariaDB`                             |
 | Materialize                   | `postgres-materialize-jdbc`           |
 | MaxDB                         | `sap_maxdb`                           |
+| Microsoft Fabric              | `ms-fabric`                           |
 | Mimer SQL                     | `mimer`                               |
 | MonetDB                       | `monetdb`                             |
 | MongoDB                       | `cql`                                 |
@@ -149,6 +151,7 @@ databases, including relational databases, NoSQL systems, and cloud databases.
 | TiDB                          | `tidb`                                |
 | TimescaleDB                   | `postgres-timescale-jdbc`             |
 | Timestream                    | `timestream`                          |
+| Valkey                        | `valkey_jedis`                        |
 | Trino                         | `trino_jdbc`                          |
 | Vertica                       | `vertica-pro`                         |
 | Virtuoso                      | `virtuoso_opensource`                 |

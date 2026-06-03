@@ -7,7 +7,7 @@
 - [Secret name format](#secret-name-format)
 <!-- END doctoc -->
 
-> **Note**: This feature is available in dbvr Pro only.
+> **Note**: This feature is not available in dbvr Community.
 
 This guide explains:
 

@@ -1,6 +1,6 @@
 <!-- frontmatter description="View the full configuration of a secret manager in dbvr using the command line." -->
 <!-- META products: [PRO] -->
-> **Note**: This feature is available in dbvr Pro only.
+> **Note**: This feature is not available in dbvr Community.
 <!-- START doctoc -->
 #### Table of contents
 - [Synopsis](#synopsis)

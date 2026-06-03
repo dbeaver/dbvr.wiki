@@ -1,6 +1,6 @@
 <!-- frontmatter description="Create a new secret manager configuration in dbvr from the command line." -->
 <!-- META products: [PRO] -->
-> **Note**: This feature is available in dbvr Pro only.
+> **Note**: This feature is not available in dbvr Community.
 <!-- START doctoc -->
 #### Table of contents
 - [Synopsis](#synopsis)

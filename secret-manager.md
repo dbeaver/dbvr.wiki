@@ -1,6 +1,6 @@
 <!-- frontmatter description="Manage secret manager configurations in dbvr - create, update, delete, list, and view stored secrets." -->
 <!-- META products: [PRO] -->
-> **Note**: This feature is available in dbvr Pro only.
+> **Note**: This feature is not available in dbvr Community.
 <!-- START doctoc -->
 #### Table of contents
 - [Synopsis](#synopsis)

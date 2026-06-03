@@ -8,7 +8,7 @@
 - [Create a datasource](#create-a-datasource)
 <!-- END doctoc -->
 
-> **Note**: This feature is available in dbvr Pro only.
+> **Note**: This feature is not available in dbvr Community.
 
 This example shows how to set up a HashiCorp Vault secret and use it with a dbvr datasource. The same approach
 applies to other providers.
