@@ -8,7 +8,7 @@
 - [Commands](#commands)
 <!-- END doctoc -->
 
-`mcp` - expose a database connection as an MCP server.
+`mcp` - run dbvr as an MCP server for a database connection.
 
 ## Synopsis
 
@@ -20,8 +20,8 @@ dbvr mcp [-hV] [COMMAND]
 
 ## Description
 
-The `mcp` command starts an MCP (Model Context Protocol) server that connects to a database and exposes it to AI tools
-via the [Model Context Protocol](https://modelcontextprotocol.io).
+The `mcp` command starts dbvr as an MCP ([Model Context Protocol](https://modelcontextprotocol.io)) server for a
+database connection. External AI tools connect to this server over MCP, while dbvr connects to the database.
 
 The server lets the AI explore your database structure and run queries. See [`mcp start`](mcp-start) for the full
 list of available tools.
