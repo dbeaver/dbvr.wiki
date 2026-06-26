@@ -7,6 +7,8 @@
   - [Pass the license file via dbvr.ini](#pass-the-license-file-via-dbvr.ini)
 - [data-sources.json](#data-sources.json)
   - [How to Locate the data-sources.json](#how-to-locate-the-data-sources.json)
+- [drivers.xml](#drivers.xml)
+  - [How to locate drivers.xml](#how-to-locate-drivers.xml)
 <!-- END doctoc -->
 
 
@@ -14,6 +16,7 @@ dbvr utilizes several configuration files to tailor the application to user need
 
 - `dbvr.ini`
 - `data-sources.json`
+- `drivers.xml`
 
 ## dbvr.ini
 
@@ -69,6 +72,21 @@ metadata, driver references, and connection-level settings.
 ### How to Locate the data-sources.json
 
 The file is located at `./workspace6/General/.dbeaver/data-sources.json` relative to the dbvr workspace on all operating
+systems.
+
+> **Tip**: For details on workspace paths, see [Workspace location](Workspace-Location).
+
+## drivers.xml
+
+dbvr stores driver definitions in the `drivers.xml` file. Since dbvr has no graphical Driver Manager, you edit this file
+directly to add a custom driver, set a driver parameter, or add a library to an existing driver.
+
+> For details on editing this file, see
+> [Driver management](Driver-Management#configure-drivers-with-driversxml).
+
+### How to locate drivers.xml
+
+The file is located at `./workspace6/.metadata/.config/drivers.xml` relative to the dbvr workspace on all operating
 systems.
 
 > **Tip**: For details on workspace paths, see [Workspace location](Workspace-Location).
