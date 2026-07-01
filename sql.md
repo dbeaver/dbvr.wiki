@@ -9,6 +9,7 @@
 - [Input and output options](#input-and-output-options)
   - [-input-file](#-input-file)
   - [--print-queries](#--print-queries)
+  - [--disable-status](#--disable-status)
   - [--output-format](#--output-format)
   - [--output-format-parameters](#--output-format-parameters)
   - [-output-file](#-output-file)
@@ -27,6 +28,7 @@ dbvr sql [-hV]
          [-format=<outputFormat> | --output-format=<outputFormat>]
          [-in=<inputFile> | -input-file=<inputFile>]
          [--print-queries]
+         [--disable-status]
          [-l=<limit> | --limit=<limit>]
          [-op=<outputFormatParameters> | --output-format-parameters=<outputFormatParameters>]
          [-out=<outputFile> | -output-file=<outputFile>]
@@ -131,6 +133,37 @@ Print each SQL query above its result in the output.
 > |2      |Balls to the Wall                    |2       |
 > |3      |Restless and Wild                    |2       |
 > Rows read: 3, (54ms)
+> ```
+
+### --disable-status
+
+```
+--disable-status
+```
+
+Turn off the status line that normally follows each result (row count and execution time).
+
+Use this when you're piping output into another tool and don't want the extra line mixed in.
+
+> **Example**:
+>
+> ```
+> dbvr sql \
+>   --driver=sqlite_ee \
+>   --url=jdbc:sqlite:/path/to/Chinook.db \
+>   --disable-status \
+>   "select * from Album limit 3;"
+> ```
+>
+> Output:
+>
+> ```
+> select * from Album limit 3
+> |AlbumId|Title                                |ArtistId|
+> |-------|-------------------------------------|--------|
+> |1      |For Those About To Rock We Salute You|1       |
+> |2      |Balls to the Wall                    |2       |
+> |3      |Restless and Wild                    |2       |
 > ```
 
 ### --output-format
