@@ -30,3 +30,7 @@
   - [Log files](Log-Files)
   - [Configure Cloud providers](Configure-Cloud-Providers)
 - [About dbvr](dbvr)
+- Development
+  - [Build from sources](Build-from-sources)
+  - [Develop in IDEA](Develop-in-IDEA)
+  - [Code contribution](Contribute-your-code)

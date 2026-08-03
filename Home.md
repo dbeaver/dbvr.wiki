@@ -77,3 +77,7 @@ interface.
   - [Log files](Log-Files)
   - [Configure cloud providers](Configure-Cloud-Providers)
 - ## [About dbvr](dbvr)
+- ## Developer tools
+  - [Build from sources](Build-from-sources)
+  - [Developing in IDEA](Develop-in-IDEA)
+  - [Contribute your code](Contribute-your-code)

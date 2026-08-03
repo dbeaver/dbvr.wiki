@@ -2,7 +2,7 @@
 <!-- META products: [CE, PRO] -->
 <!-- START doctoc -->
 #### Table of contents
-  - [Log file paths](#log-file-paths)
+- [Log file paths](#log-file-paths)
 - [Java fatal logs](#java-fatal-logs)
 <!-- END doctoc -->
 
@@ -13,7 +13,7 @@ To see runtime logs, run dbvr with the `--debug-logs` option. All logs are print
 
 For post-analysis, use the log files stored in the workspace directory.
 
-### Log file paths
+## Log file paths
 
 dbvr writes log files to the workspace directory. Logs are stored in:
 

@@ -2,7 +2,7 @@
 <!-- META products: [CE, PRO] -->
 <!-- START doctoc -->
 #### Table of contents
-  - [Folders inside DBeaverData](#folders-inside-dbeaverdata)
+- [Folders inside DBeaverData](#folders-inside-dbeaverdata)
 - [Migrating workspace](#migrating-workspace)
 <!-- END doctoc -->
 
@@ -15,7 +15,7 @@ By default, dbvr stores all its files in the following folder:
 | MacOS   | `~/Library/DBeaverData/`                                                    |
 | Linux   | `$XDG_DATA_HOME/DBeaverData/` ($XDG_DATA_HOME=`~/.local/share` if not set)  |
 
-### Folders inside DBeaverData
+## Folders inside DBeaverData
 
 | Folder         | Location                                             |
 |----------------|------------------------------------------------------|

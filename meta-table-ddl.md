@@ -9,6 +9,7 @@
   - [--database-name](#--database-name)
   - [--schema-name](#--schema-name)
   - [--table-name](#--table-name)
+  - [--full-name](#--full-name)
   - [--full](#--full)
   - [--project](#--project)
 - [Example](#example)
@@ -22,6 +23,7 @@
 ```
 dbvr meta table ddl [-hV]
                     [-db=<databaseName>]
+                    [-fn=<fullName>]
                     [--full]
                     [-p=<dbPassword>]
                     [--project=<projectIdOrName>]
@@ -92,6 +94,17 @@ Schema that contains the table.
 ```
 
 Table to retrieve the DDL for.
+
+### --full-name
+
+```
+-fn, --full-name=<fullName>
+```
+
+Fully qualified name of the table, written as `database.schema.table`. Use this instead of passing `-db`, `-sn`, and
+`-tn` separately.
+
+> **Tip**: You can also quote the parts, for example `"lm"."lm_customer"`.
 
 ### --full
 
