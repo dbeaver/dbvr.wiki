@@ -13,6 +13,7 @@
   - [--output-format](#--output-format)
   - [--output-format-parameters](#--output-format-parameters)
   - [-output-file](#-output-file)
+  - [--output-log](#--output-log)
   - [--limit](#--limit)
 - [Examples](#examples)
   - [Use cloud storage in SQL commands](#use-cloud-storage-in-sql-commands)
@@ -32,6 +33,7 @@ dbvr sql [-hV]
          [-l=<limit> | --limit=<limit>]
          [-op=<outputFormatParameters> | --output-format-parameters=<outputFormatParameters>]
          [-out=<outputFile> | -output-file=<outputFile>]
+         [--output-log=<format>]
          [-p=<dbPassword> | --password=<dbPassword>]
          [--project=<projectIdOrName>]
          [-u=<dbUser> | --user=<dbUser>]
@@ -243,6 +245,35 @@ Write the execution result to a file.
 > **Tip**: You can write results not only to local files, but also to cloud storage. For configuration,
 > see [Configure cloud providers](Configure-Cloud-Providers). For usage examples,
 > see [Use cloud storage in SQL commands](#use-cloud-storage-in-sql-commands).
+
+### --output-log
+
+```
+--output-log=<format>
+```
+
+Set the status output format: `text` (default) or `json`. Use `json` when a script or pipeline needs to parse the result
+instead of scanning text with `grep` or `awk`.
+
+> **Example**:
+>
+> ```
+> dbvr sql \
+>   -ds=pg-local \
+>   --output-log=json \
+>   "select * from orders limit 3;"
+> ```
+>
+> Output:
+>
+> ```
+> |id |product            |price|
+> |---|-------------------|-----|
+> |1  |Laptop stand       |51.25|
+> |2  |USB-C cable        |12.9 |
+> |3  |Mechanical keyboard|89   |
+> {"status":"ok","rows":3,"durationMs":76}
+> ```
 
 ### --limit
 
