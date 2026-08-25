@@ -32,6 +32,7 @@ Supported secret managers:
 | **AWS Systems Manager Parameter Store** | AWS service for storing configuration data and secrets. Integrates with IAM and supports encryption via KMS. | [AWS documentation](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html)                   |
 | **HashiCorp Vault**                     | Open-source tool for managing secrets and protecting sensitive data. Supports fine-grained access control.   | [HashiCorp documentation](https://developer.hashicorp.com/vault/docs)                                                                    |
 | **CyberArk**                            | Enterprise-grade security platform designed for managing privileged access and secrets.                      | [CyberArk documentation](https://www.cyberark.com/)                                                                                      |
+| **Google Cloud Secret Manager**         | Managed service from Google Cloud for storing and accessing secrets. Uses IAM for access control.            | [Google Cloud documentation](https://cloud.google.com/secret-manager/docs)                                                               |
 
 Before configuring a secret provider in dbvr, ensure that:
 

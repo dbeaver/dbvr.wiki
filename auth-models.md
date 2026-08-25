@@ -1,4 +1,4 @@
-<!-- frontmatter description="List available authentication models in dbvr from the command line." -->
+<!-- frontmatter type=reference description="List available authentication models in dbvr from the command line." -->
 <!-- META products: [CE, PRO] -->
 <!-- START doctoc -->
 #### Table of contents

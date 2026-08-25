@@ -64,7 +64,14 @@ nav:
   - Databases support: Supported-Databases.md
   - Administration:
     - Workspace location: Workspace-Location.md
-    - Configuration files: Configuration-Files.md
+    - Configuration files:
+      - Configuration files: Configuration-Files.md
+      - data-sources.json reference:
+        - data-sources.json reference: Data-Sources-Json-Reference.md
+        - Auth model reference: Auth-Model-Reference.md
+        - Network handlers reference: Network-Handlers-Reference.md
+        - Bootstrap settings reference: Bootstrap-Settings-Reference.md
+      - Pre-configure credentials: Pre-Configure-Credentials.md
     - Driver management: Driver-Management.md
     - Secret Management:
       - Secret requirements: Secret-Requirements.md

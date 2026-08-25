@@ -6,7 +6,6 @@
   - [How to locate dbvr.ini](#how-to-locate-dbvr.ini)
   - [Pass the license file via dbvr.ini](#pass-the-license-file-via-dbvr.ini)
 - [data-sources.json](#data-sources.json)
-  - [How to Locate the data-sources.json](#how-to-locate-the-data-sources.json)
 - [drivers.xml](#drivers.xml)
   - [How to locate drivers.xml](#how-to-locate-drivers.xml)
 <!-- END doctoc -->
@@ -51,30 +50,13 @@ C:\licenses\CL-1E1VNZNG-Z4BV.txt
 
 ## data-sources.json
 
-dbvr uses the `data-sources.json` file to store and manage database connection definitions. The file contains connection
-metadata, driver references, and connection-level settings.
-
-> **Example**:
-> 
-> ```
-> "postgres-jdbc-161537836e8-3e0957d039995715": {
->   "provider": "postgresql",
->   "driver": "postgres-jdbc",
->   "name": "PostgreSQL - postgres",
->   "save-password": true,
->   "show-system-objects": true,
->   "read-only": false,
->   "folder": "PG",
->   "lockPassword": "2ba81a47c5512d9e23c435c1f29373cb"
-> }
-> ```
-
-### How to Locate the data-sources.json
-
-The file is located at `./workspace6/General/.dbeaver/data-sources.json` relative to the dbvr workspace on all operating
-systems.
+dbvr uses `data-sources.json` to store all database connection definitions. The file is located at
+`<workspace>/General/.dbeaver/data-sources.json` relative to the dbvr workspace on all operating systems.
 
 > **Tip**: For details on workspace paths, see [Workspace location](Workspace-Location).
+
+For a reference of `data-sources.json` fields you can configure in this file - connections, credentials, SSH tunnels, connection
+types, and bootstrap settings - see [data-sources.json reference](Data-Sources-Json-Reference).
 
 ## drivers.xml
 

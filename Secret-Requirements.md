@@ -66,3 +66,4 @@ The name must match the identifier used in your provider.
 - For **HashiCorp Vault**, use the full secret path (for example, `secret/demo-db`).
 - For **AWS Secrets Manager**, use the secret name (for example, `my-secret`).
 - For **CyberArk Conjur**, use the full variable path (for example, `app/dev/db/password`).
+- For **Google Cloud Secret Manager**, use the secret name within the configured project (for example, `my-secret`).

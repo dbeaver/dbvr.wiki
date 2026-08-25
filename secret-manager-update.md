@@ -6,11 +6,21 @@
 - [Synopsis](#synopsis)
 - [Description](#description)
 - [Required argument](#required-argument)
-- [AWS Secrets Manager options](#aws-secrets-manager-options)
+- [AWS Integrated Cloud Secrets options](#aws-integrated-cloud-secrets-options)
   - [--aws.region](#--aws.region)
   - [--aws.cloudId](#--aws.cloudid)
   - [--aws.configurationName](#--aws.configurationname)
   - [--aws.description](#--aws.description)
+- [AWS Secrets options](#aws-secrets-options)
+  - [--aws-basic.region](#--aws-basic.region)
+  - [--aws-basic.authType](#--aws-basic.authtype)
+  - [--aws-basic.awsAccessKey](#--aws-basic.awsaccesskey)
+  - [--aws-basic.awsSecretKey](#--aws-basic.awssecretkey)
+  - [--aws-basic.awsSessionToken](#--aws-basic.awssessiontoken)
+  - [--aws-basic.awsAssumeRoleName](#--aws-basic.awsassumerolename)
+  - [--aws-basic.configurationName](#--aws-basic.configurationname)
+  - [--aws-basic.globalConfiguration](#--aws-basic.globalconfiguration)
+  - [--aws-basic.description](#--aws-basic.description)
 - [CyberArk options](#cyberark-options)
   - [--cyberark.baseUrl](#--cyberark.baseurl)
   - [--cyberark.account](#--cyberark.account)
@@ -21,6 +31,14 @@
   - [--cyberark.trustCertificate](#--cyberark.trustcertificate)
   - [--cyberark.globalConfiguration](#--cyberark.globalconfiguration)
   - [--cyberark.description](#--cyberark.description)
+- [Google Cloud Secret Manager options](#google-cloud-secret-manager-options)
+  - [--gcp.project](#--gcp.project)
+  - [--gcp.authType](#--gcp.authtype)
+  - [--gcp.cloudId](#--gcp.cloudid)
+  - [--gcp.serviceAccountConfig](#--gcp.serviceaccountconfig)
+  - [--gcp.configurationName](#--gcp.configurationname)
+  - [--gcp.globalConfiguration](#--gcp.globalconfiguration)
+  - [--gcp.description](#--gcp.description)
 - [Vault options](#vault-options)
   - [--vault.vaultUrl](#--vault.vaulturl)
   - [--vault.authType](#--vault.authtype)
@@ -43,6 +61,15 @@ dbvr secret-manager update [-hV]
                             --aws.configurationName=<string>
                             [--aws.description=<string>]
                            |
+                            --aws-basic.region=<string> [--aws-basic.authType=<string>]
+                            [--aws-basic.awsAccessKey=<string>]
+                            [--aws-basic.awsSecretKey=<string>]
+                            [--aws-basic.awsSessionToken=<string>]
+                            [--aws-basic.awsAssumeRoleName=<string>]
+                            [--aws-basic.globalConfiguration=<true|false>]
+                            [--aws-basic.description=<string>]
+                            --aws-basic.configurationName=<string>
+                           |
                             --cyberark.baseUrl=<string> --cyberark.account=<string>
                             --cyberark.username=<string> --cyberark.apiKey=<string>
                             --cyberark.policyBranch=<string>
@@ -50,6 +77,13 @@ dbvr secret-manager update [-hV]
                             [--cyberark.trustCertificate=<true|false>]
                             [--cyberark.globalConfiguration=<true|false>]
                             [--cyberark.description=<string>]
+                           |
+                            --gcp.project=<string> [--gcp.authType=<string>]
+                            [--gcp.cloudId=<string>]
+                            [--gcp.serviceAccountConfig=<string>]
+                            [--gcp.globalConfiguration=<true|false>]
+                            [--gcp.description=<string>]
+                            --gcp.configurationName=<string>
                            |
                             --vault.vaultUrl=<string> --vault.authType=<value>
                             --vault.vaultJwtProviderId=<string>
@@ -68,8 +102,13 @@ dbvr secret-manager update [-hV]
 
 Update an existing secret manager configuration.
 
-Use one of three provider-specific option groups - `--aws.*`, `--cyberark.*`, or `--vault.*` - to update connection
-settings. All required options for the chosen provider must be specified.
+Use one of the provider-specific option groups - `--aws.*`, `--aws-basic.*`, `--cyberark.*`, `--gcp.*`, or `--vault.*` -
+to update connection settings. All required options for the chosen provider must be specified.
+
+> **Note**: `--aws.*` configures **AWS Integrated Cloud Secrets** (using an existing AWS Cloud profile), while
+> `--aws-basic.*` configures **AWS Secrets** with region and static credentials.
+
+<div></div>
 
 > **Tip**: Run [`secret-manager view <id>`](secret-manager-view) before updating to see the current configuration.
 
@@ -83,7 +122,7 @@ Specify the secret manager configuration ID. The value must match an existing co
 
 > **Tip**: Run [`secret-manager list`](secret-manager-list) to see available configurations and their IDs.
 
-## AWS Secrets Manager options
+## AWS Integrated Cloud Secrets options
 
 ### --aws.region
 
@@ -113,6 +152,80 @@ Display name for this configuration.
 
 ```
 --aws.description=<string>
+```
+
+Optional description.
+
+## AWS Secrets options
+
+### --aws-basic.region
+
+```
+--aws-basic.region=<string>
+```
+
+AWS region where the secrets are stored.
+
+### --aws-basic.authType
+
+```
+--aws-basic.authType=<string>
+```
+
+Authentication type. Accepted values: `Access/secret keys`, `Default credentials`.
+
+### --aws-basic.awsAccessKey
+
+```
+--aws-basic.awsAccessKey=<string>
+```
+
+AWS access key. Used when `--aws-basic.authType=Access/secret keys`.
+
+### --aws-basic.awsSecretKey
+
+```
+--aws-basic.awsSecretKey=<string>
+```
+
+AWS secret key. Used when `--aws-basic.authType=Access/secret keys`.
+
+### --aws-basic.awsSessionToken
+
+```
+--aws-basic.awsSessionToken=<string>
+```
+
+AWS session token. Used when `--aws-basic.authType=Access/secret keys`.
+
+### --aws-basic.awsAssumeRoleName
+
+```
+--aws-basic.awsAssumeRoleName=<string>
+```
+
+IAM role to assume when accessing the secrets.
+
+### --aws-basic.configurationName
+
+```
+--aws-basic.configurationName=<string>
+```
+
+Display name for this configuration.
+
+### --aws-basic.globalConfiguration
+
+```
+--aws-basic.globalConfiguration=<true|false>
+```
+
+Apply this configuration globally across all clients.
+
+### --aws-basic.description
+
+```
+--aws-basic.description=<string>
 ```
 
 Optional description.
@@ -188,6 +301,66 @@ Apply this configuration globally across all clients.
 
 ```
 --cyberark.description=<string>
+```
+
+Optional description.
+
+## Google Cloud Secret Manager options
+
+### --gcp.project
+
+```
+--gcp.project=<string>
+```
+
+Google Cloud project ID where the secrets are stored.
+
+### --gcp.authType
+
+```
+--gcp.authType=<string>
+```
+
+Authentication type. Accepted values: `Default credentials`, `Key file`, `Web Browser`, `OAuth (Pregenerated)`,
+`Cloud Integration`.
+
+### --gcp.cloudId
+
+```
+--gcp.cloudId=<string>
+```
+
+GCP Cloud configuration ID used for authentication. Specifies which GCP Cloud profile to use to access the secrets.
+Used when `--gcp.authType=Cloud Integration`.
+
+### --gcp.serviceAccountConfig
+
+```
+--gcp.serviceAccountConfig=<string>
+```
+
+Path to the service account key file. Used when `--gcp.authType=Key file`.
+
+### --gcp.configurationName
+
+```
+--gcp.configurationName=<string>
+```
+
+Display name for this configuration.
+
+### --gcp.globalConfiguration
+
+```
+--gcp.globalConfiguration=<true|false>
+```
+
+Apply this configuration globally across all clients.
+
+### --gcp.description
+
+```
+--gcp.description=<string>
 ```
 
 Optional description.

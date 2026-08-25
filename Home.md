@@ -72,7 +72,12 @@ interface.
 - ## [Databases support](Supported-Databases)
 - ## Administration
   - [Workspace location](Workspace-Location)
-  - [Data sources](Configuration-Files)
+  - ### [Configuration files](Configuration-Files)
+    - #### [data-sources.json reference](Data-Sources-Json-Reference)
+      - [Auth model reference](Auth-Model-Reference)
+      - [Network handlers reference](Network-Handlers-Reference)
+      - [Bootstrap settings reference](Bootstrap-Settings-Reference)
+      - [Pre-configure credentials](Pre-Configure-Credentials)
   - [Driver management](Driver-Management)
   - [Log files](Log-Files)
   - [Configure cloud providers](Configure-Cloud-Providers)
