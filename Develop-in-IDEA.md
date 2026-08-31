@@ -46,7 +46,7 @@ Eclipse runtime workspace, which is an Eclipse-only feature that IntelliJ IDEA d
    mvn clean package
    ```
 
-5. Run the `generate_workspace` script. After dependencies download and IDEA configurations are created, a
+5. Run the `tools/generate_workspace` script. After dependencies download and IDEA configurations are created, a
    `dbeaver-workspace` folder appears in the root `dbvr-community` folder.
 6. Open IntelliJ IDEA and open the `dbvr-community/dbeaver-workspace/dbvr-ce` folder. It contains all launch configurations.
 7. Select a run configuration (for example, **Run dbvr**) and click **Run**.
