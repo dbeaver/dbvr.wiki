@@ -1,6 +1,7 @@
 nav:
   - Getting started:
     - Guides & Tutorials: index.md
+    - dbvr overview: dbvr.md
     - Installation: Installation.md
     - License management: License-Management.md
     - Cheat sheet: Cheat-Sheet.md
@@ -78,4 +79,3 @@ nav:
       - Secret provider setup example: Secret-Provider-Setup-Example.md
     - Log files: Log-Files.md
     - Configure Cloud providers: Configure-Cloud-Providers.md
-  - About dbvr: dbvr.md

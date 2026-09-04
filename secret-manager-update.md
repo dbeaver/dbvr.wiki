@@ -11,6 +11,17 @@
   - [--aws.cloudId](#--aws.cloudid)
   - [--aws.configurationName](#--aws.configurationname)
   - [--aws.description](#--aws.description)
+- [Azure Key Vault options](#azure-key-vault-options)
+  - [--azure.vaultName](#--azure.vaultname)
+  - [--azure.authType](#--azure.authtype)
+  - [--azure.cloudId](#--azure.cloudid)
+  - [--azure.clientId](#--azure.clientid)
+  - [--azure.clientSecret](#--azure.clientsecret)
+  - [--azure.tenantId](#--azure.tenantid)
+  - [--azure.clientCertificate](#--azure.clientcertificate)
+  - [--azure.configurationName](#--azure.configurationname)
+  - [--azure.globalConfiguration](#--azure.globalconfiguration)
+  - [--azure.description](#--azure.description)
 - [AWS Secrets options](#aws-secrets-options)
   - [--aws-basic.region](#--aws-basic.region)
   - [--aws-basic.authType](#--aws-basic.authtype)
@@ -60,17 +71,27 @@ dbvr secret-manager update [-hV]
                            [--aws.region=<string> --aws.cloudId=<string>
                             --aws.configurationName=<string>
                             [--aws.description=<string>]
-                           |
+                            |
+                             --azure.vaultName=<string> [--azure.authType=<string>]
+                             [--azure.cloudId=<string>]
+                             [--azure.clientId=<string>]
+                             [--azure.clientSecret=<string>]
+                             [--azure.tenantId=<string>]
+                             [--azure.clientCertificate=<string>]
+                             --azure.globalConfiguration=<true|false>
+                             [--azure.description=<string>]
+                             --azure.configurationName=<string>
+                             |
                             --aws-basic.region=<string> [--aws-basic.authType=<string>]
                             [--aws-basic.awsAccessKey=<string>]
                             [--aws-basic.awsSecretKey=<string>]
                             [--aws-basic.awsSessionToken=<string>]
                             [--aws-basic.awsAssumeRoleName=<string>]
                             [--aws-basic.globalConfiguration=<true|false>]
-                            [--aws-basic.description=<string>]
-                            --aws-basic.configurationName=<string>
-                           |
-                            --cyberark.baseUrl=<string> --cyberark.account=<string>
+                             [--aws-basic.description=<string>]
+                             --aws-basic.configurationName=<string>
+                            |
+                             --cyberark.baseUrl=<string> --cyberark.account=<string>
                             --cyberark.username=<string> --cyberark.apiKey=<string>
                             --cyberark.policyBranch=<string>
                             --cyberark.configurationName=<string>
@@ -102,13 +123,11 @@ dbvr secret-manager update [-hV]
 
 Update an existing secret manager configuration.
 
-Use one of the provider-specific option groups - `--aws.*`, `--aws-basic.*`, `--cyberark.*`, `--gcp.*`, or `--vault.*` -
-to update connection settings. All required options for the chosen provider must be specified.
+Use one of the provider-specific option groups - `--aws.*`, `--azure.*`, `--aws-basic.*`, `--cyberark.*`, `--gcp.*`, or
+`--vault.*` - to update connection settings. All required options for the chosen provider must be specified.
 
 > **Note**: `--aws.*` configures **AWS Integrated Cloud Secrets** (using an existing AWS Cloud profile), while
 > `--aws-basic.*` configures **AWS Secrets** with region and static credentials.
-
-<div></div>
 
 > **Tip**: Run [`secret-manager view <id>`](secret-manager-view) before updating to see the current configuration.
 
@@ -152,6 +171,92 @@ Display name for this configuration.
 
 ```
 --aws.description=<string>
+```
+
+Optional description.
+
+## Azure Key Vault options
+
+### --azure.vaultName
+
+```
+--azure.vaultName=<string>
+```
+
+Name of the Azure Key Vault that stores the secrets.
+
+### --azure.authType
+
+```
+--azure.authType=<string>
+```
+
+Authentication type. Accepted values: `Default credentials`, `Client certificate`, `Enterprise application`, `Client secret`,
+`Cloud Integration`.
+
+### --azure.cloudId
+
+```
+--azure.cloudId=<string>
+```
+
+Azure Cloud configuration ID used for authentication. Used when `--azure.authType="Cloud Integration"`.
+
+### --azure.clientId
+
+```
+--azure.clientId=<string>
+```
+
+Microsoft Entra ID application ID. Used with `Client certificate`, `Enterprise application`, and `Client secret`
+authentication.
+
+### --azure.clientSecret
+
+```
+--azure.clientSecret=<string>
+```
+
+Secret for the Microsoft Entra ID application. Used when `--azure.authType="Client secret"`.
+
+### --azure.tenantId
+
+```
+--azure.tenantId=<string>
+```
+
+Microsoft Entra ID tenant ID. Used with `Client certificate`, `Enterprise application`, and `Client secret`
+authentication.
+
+### --azure.clientCertificate
+
+```
+--azure.clientCertificate=<string>
+```
+
+Path to the client certificate in PEM or PFX format. Files with the `.pfx` extension are treated as PFX; other files are
+treated as PEM. Used when `--azure.authType="Client certificate"`.
+
+### --azure.configurationName
+
+```
+--azure.configurationName=<string>
+```
+
+Display name for this configuration.
+
+### --azure.globalConfiguration
+
+```
+--azure.globalConfiguration=<true|false>
+```
+
+Apply this configuration globally across all clients.
+
+### --azure.description
+
+```
+--azure.description=<string>
 ```
 
 Optional description.

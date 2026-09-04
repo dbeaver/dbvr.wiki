@@ -14,14 +14,17 @@ databases, including relational databases, NoSQL systems, and cloud databases.
 | Altibase                      | `Altibase`                            |
 | Apache Arrow                  | `arrow`                               |
 | Apache Calcite Avatica        | `apache_calcite_avatica`              |
+| Apache Doris                  | `doris`                               |
 | Apache Drill                  | `apache_drill`                        |
 | Apache Hive                   | `apache_hive2`, `apache_hive4`        |
 | Apache Ignite                 | `apache_ignite`                       |
+| Apache IoTDB                  | `iotdb`                               |
 | Apache Kylin                  | `apache_kylin`                        |
 | Apache Kyuubi                 | `kyuubi_hive`                         |
 | Apache Phoenix                | `phoenix_hbase`                       |
 | Apache Spark                  | `spark_hive`                          |
 | Athena                        | `aws_athena_jdbc_legacy`              |
+| Athena                        | `aws_athena_jdbc_amazon_pro`         |
 | Aurora DSQL                   | `aurora-dsql`                         |
 | Azure Cosmos DB for Cassandra | `cosmos-cassandra`                    |
 | Azure Cosmos DB for MongoDB   | `cosmos-mongodb`                      |
@@ -42,10 +45,11 @@ databases, including relational databases, NoSQL systems, and cloud databases.
 | CouchDB                       | `couchdb`                             |
 | CrateDB                       | `cratedb`, `postgres-cratedb-jdbc`    |
 | CSV                           | `csv`                                 |
+| DDL                           | `ddl`                                 |
 | CUBRID                        | `cubrid_jdbc`                         |
 | Dameng                        | `dameng`                              |
 | Databricks OSS                | `databricks-oss`                      |
-| Databend                      | `databend`                            |
+| Databend                      | `databend_jdbc`                       |
 | DBF                           | `csvjdbc_dbf`                         |
 | Db2 for z/OS                  | `db2_zos`                             |
 | Db2 iSeries/AS 400 for IBM i  | `db2_iseries`                         |
@@ -59,9 +63,11 @@ databases, including relational databases, NoSQL systems, and cloud databases.
 | DynamoDB                      | `dynamodb`                            |
 | EDB                           | `postgres-edb-jdbc`                   |
 | Elasticsearch                 | `elastic_search_jdbc`                 |
+| etcd                          | `etcd`                                |
 | Exasol                        | `exasol`                              |
 | FerretDB                      | `ferretdb`                            |
 | Firebird                      | `jaybird`                             |
+| Firebird Embedded             | `jaybird_embedded`                    |
 | Firestore                     | `firestore`                           |
 | Fujitsu Enterprise Postgres   | `postgres-fujitsu-jdbc`               |
 | GaussDB                       | `gaussdb-jdbc`                        |
@@ -70,12 +76,15 @@ databases, including relational databases, NoSQL systems, and cloud databases.
 | GizmoSQL                      | `gizmosql`                            |
 | Google AlloyDB                | `postgres-alloydb-jdbc`               |
 | Google BigQuery               | `google_bigquery_jdbc_simba_pro`      |
+| Google BigQuery               | `google_bigquery_jdbc_pro`            |
 | Google Cloud Bigtable         | `bigtable`                            |
 | Google Cloud Spanner          | `spanner_jdbc_official`               |
 | Greenplum                     | `greenplum-jdbc`                      |
 | Greengage                     | `greengage-jdbc`                      |
+| GreptimeDB                   | `greptime`                            |
 | H2 Embedded                   | `h2_embedded`                         |
 | H2 Embedded V.2               | `h2_embedded_v2`                      |
+| H2 Embedded V.2.4+            | `h2_embedded_v3`                      |
 | H2 Server                     | `h2_server`                           |
 | H2GIS Embedded                | `h2gis_embedded`                      |
 | H2GIS Server                  | `h2gis_server`                        |
@@ -104,6 +113,7 @@ databases, including relational databases, NoSQL systems, and cloud databases.
 | MongoDB                       | `cql`                                 |
 | MS Access (UCanAccess)        | `msaccess_ucanaccess`                 |
 | MySQL                         | `mysql8`, `mysql5`                    |
+| MySQL (Old)                   | `mysql3`                              |
 | NDB Cluster                   | `mysql_ndb`                           |
 | Neo4j                         | `neo4j_jdbc_ee`                       |
 | NetSuite                      | `netsuite`                            |
@@ -142,7 +152,7 @@ databases, including relational databases, NoSQL systems, and cloud databases.
 | SQL Server (Old driver, jTDS) | `mssql_jtds_legacy`                   |
 | SQLite                        | `sqlite_ee`                           |
 | SQLite Crypt                  | `sqlite_crypt`                        |
-| StarRocks                     | `starRocks`                           |
+| StarRocks                     | `starrocks`                           |
 | Sybase jConnect               | `sybase_jconn_ee`                     |
 | Sybase jTDS                   | `sybase_jtds`                         |
 | TDengine                      | `tdengine`                            |
@@ -151,6 +161,9 @@ databases, including relational databases, NoSQL systems, and cloud databases.
 | TiDB                          | `tidb`                                |
 | TimescaleDB                   | `postgres-timescale-jdbc`             |
 | Timestream                    | `timestream`                          |
+| TimechoDB                    | `timechoDB`                           |
+| Timeplus                     | `timeplus_native`                     |
+| Timeplus Proton              | `timeplus_proton`                     |
 | Valkey                        | `valkey_jedis`                        |
 | Trino                         | `trino_jdbc`                          |
 | Vertica                       | `vertica-pro`                         |
