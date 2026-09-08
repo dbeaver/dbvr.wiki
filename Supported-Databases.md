@@ -24,7 +24,7 @@ databases, including relational databases, NoSQL systems, and cloud databases.
 | Apache Phoenix                | `phoenix_hbase`                       |
 | Apache Spark                  | `spark_hive`                          |
 | Athena                        | `aws_athena_jdbc_legacy`              |
-| Athena                        | `aws_athena_jdbc_amazon_pro`         |
+| Athena                        | `aws_athena_jdbc_amazon_pro`          |
 | Aurora DSQL                   | `aurora-dsql`                         |
 | Azure Cosmos DB for Cassandra | `cosmos-cassandra`                    |
 | Azure Cosmos DB for MongoDB   | `cosmos-mongodb`                      |
@@ -75,13 +75,13 @@ databases, including relational databases, NoSQL systems, and cloud databases.
 | Gemfire XD                    | `gemfire_xd`                          |
 | GizmoSQL                      | `gizmosql`                            |
 | Google AlloyDB                | `postgres-alloydb-jdbc`               |
-| Google BigQuery               | `google_bigquery_jdbc_simba_pro`      |
+| Google BigQuery (Legacy)      | `google_bigquery_jdbc_simba_pro`      |
 | Google BigQuery               | `google_bigquery_jdbc_pro`            |
 | Google Cloud Bigtable         | `bigtable`                            |
 | Google Cloud Spanner          | `spanner_jdbc_official`               |
 | Greenplum                     | `greenplum-jdbc`                      |
 | Greengage                     | `greengage-jdbc`                      |
-| GreptimeDB                   | `greptime`                            |
+| GreptimeDB                    | `greptime`                            |
 | H2 Embedded                   | `h2_embedded`                         |
 | H2 Embedded V.2               | `h2_embedded_v2`                      |
 | H2 Embedded V.2.4+            | `h2_embedded_v3`                      |
@@ -161,9 +161,9 @@ databases, including relational databases, NoSQL systems, and cloud databases.
 | TiDB                          | `tidb`                                |
 | TimescaleDB                   | `postgres-timescale-jdbc`             |
 | Timestream                    | `timestream`                          |
-| TimechoDB                    | `timechoDB`                           |
-| Timeplus                     | `timeplus_native`                     |
-| Timeplus Proton              | `timeplus_proton`                     |
+| TimechoDB                     | `timechoDB`                           |
+| Timeplus                      | `timeplus_native`                     |
+| Timeplus Proton               | `timeplus_proton`                     |
 | Valkey                        | `valkey_jedis`                        |
 | Trino                         | `trino_jdbc`                          |
 | Vertica                       | `vertica-pro`                         |
