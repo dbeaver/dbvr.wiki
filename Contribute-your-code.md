@@ -216,14 +216,13 @@ You may make any number of commits. We typically perform a squash merge before i
 
 ## Can I use AI tools
 
-You can use AI tools just like any other tools that help you write code. However, you must remain the author of the code and take full responsibility for it. If AI generates code for you, you must fully understand it, review it, and verify it yourself before submitting a pull request.
+You can use AI tools just like any other tools that help you write code. 
+However, you must remain the author of the code and take full responsibility for it. If AI generates code for you, you must fully understand it, review it, and verify it yourself before submitting a pull request.
 
 Please follow these guidelines when using AI:
-- If AI tools were used to generate code, mention it in the PR description. Example: `This PR was generated with AI (GitHub Copilot).`
 - AI-generated contributions must comply with the project’s contribution guidelines, including commit message conventions.
 - Carefully review the code before submitting it to the repository. Treat it the same way you would review code written by a colleague.
 - Test the changes in dbvr. Make sure they work correctly in the product before submitting the PR.
-- Try to avoid contributions larger than ~300 new lines of code. Large AI-generated changes are difficult to review. With this in mind, large, mostly AI-generated PRs can be rejected without PR review.
 - Consider instructing your AI tool not to perform refactoring, unless it is absolutely necessary for logic-related changes.
 
 If we see that AI is being used without understanding the generated code, we may close such PRs. These contributions are very difficult to review and usually do not bring useful improvements to the product.

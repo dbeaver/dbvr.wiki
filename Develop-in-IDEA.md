@@ -34,6 +34,7 @@ Eclipse runtime workspace, which is an Eclipse-only feature that IntelliJ IDEA d
    git clone https://github.com/dbeaver/dbvr.git
    git clone https://github.com/dbeaver/idea-rcp-launch-config-generator.git
    git clone https://github.com/dbeaver/dbeaver-osgi-common.git
+   git clone https://github.com/dbeaver/datadam-api.git
    git clone https://github.com/dbeaver/checkstyle-nullability-annotations.git
    ```
 

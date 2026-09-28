@@ -22,7 +22,7 @@ dbvr supports the following platforms:
 
 ## Download dbvr
 
-Download dbvr from the [official page](https://dbeaver.com/download/dbvr/).
+Download dbvr from the [official page](https://dbeaver.com/dbvr#download).
 
 The distribution format depends on the operating system.
 
