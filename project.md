@@ -4,6 +4,7 @@
 #### Table of contents
 - [Synopsis](#synopsis)
 - [Description](#description)
+- [Use a project password](#use-a-project-password)
 - [Commands](#commands)
 <!-- END doctoc -->
 
@@ -34,6 +35,12 @@ Each datasource belongs to a project, such as the default `General` project or a
 <div></div>
 
 > **Tip**: Projects in dbvr use the same workspace structure as in DBeaver. For details, see [Projects](https://dbeaver.com/docs/dbeaver/Projects/).
+
+## Use a project password
+
+> **Note**: This feature is not available in dbvr Community.
+
+For information on setting and using a project password in dbvr, see [Password protection](Security#protect-a-project-with-a-project-password).
 
 ## Commands
 

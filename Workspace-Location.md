@@ -24,6 +24,9 @@ By default, dbvr stores all its files in the following folder:
 | `secure`       | Global credentials (encrypted with password).        |
 | `settings`     | Global settings (e.g. preferred password provider).  |
 
+> For information on protecting workspace credentials with a master password in dbvr, see
+> [Password protection](Security#protect-workspace-credentials-with-a-master-password).
+
 ## Migrating workspace
 
 To transfer everything, including configurations, scripts, diagrams, and other workspace data, copy the entire

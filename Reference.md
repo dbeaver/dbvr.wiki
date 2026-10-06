@@ -7,6 +7,7 @@
 - [Global options](#global-options)
 - [Commands](#commands)
   - [SQL](#sql)
+  - [Shell completion](#shell-completion)
   - [Licensing](#licensing)
   - [Metadata](#metadata)
   - [Projects](#projects)
@@ -62,6 +63,9 @@ and SQL execution.
 
     The license file must contain the full license text exactly as received after purchase. [Learn more](License-Management)
 
+    For information on using `DBVR_LICENSE_CUSTOM_PATH` instead, see
+    [Use an environment variable](License-Management#use-an-environment-variable).
+
     > **Important**: The license is **not imported** into the workspace and is **not stored** permanently. It is
     > applied only for the current process.
 
@@ -82,6 +86,12 @@ and SQL execution.
 Run queries and scripts.
 
 - [`sql`](sql)
+
+### Shell completion
+
+Generate shell completion scripts.
+
+- [`completion`](completion)
 
 ### Licensing
 

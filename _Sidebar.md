@@ -11,6 +11,7 @@
   - [import-license](import-license)
   - [list-license](list-license) ![](images/commercial.png 'Available only in PRO')
   - [delete-license](delete-license) ![](images/commercial.png 'Available only in PRO')
+  - [completion](completion)
   - [secret-manager](secret-manager) ![](images/commercial.png 'Available only in PRO')
   - [datasource](datasource)
   - [driver](driver)
@@ -25,6 +26,7 @@
 - [Databases support](Supported-Databases)
 - Administration
   - [Workspace location](Workspace-Location)
+  - [Password protection](Security) ![](images/commercial.png 'Available only in PRO')
   - [Configuration files](Configuration-Files)
   - [Driver management](Driver-Management)
   - [Log files](Log-Files)

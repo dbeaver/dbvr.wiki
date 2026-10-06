@@ -29,6 +29,7 @@ interface.
   - ### [import-license](import-license)
   - ### [list-license](list-license) ![](images/commercial.png 'Available only in PRO')
   - ### [delete-license](delete-license) ![](images/commercial.png 'Available only in PRO')
+  - ### [completion](completion)
   - ### [datasource](datasource)
     - [datasource create](datasource-create)
     - [datasource update](datasource-update)
@@ -72,6 +73,7 @@ interface.
 - ## [Databases support](Supported-Databases)
 - ## Administration
   - [Workspace location](Workspace-Location)
+  - [Password protection](Security) ![](images/commercial.png 'Available only in PRO')
   - ### [Configuration files](Configuration-Files)
     - #### [data-sources.json reference](Data-Sources-Json-Reference)
       - [Auth model reference](Auth-Model-Reference)
