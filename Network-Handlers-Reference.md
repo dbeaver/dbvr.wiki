@@ -36,15 +36,14 @@ All handlers share these top-level fields:
 
 Handler ID: `ssh_tunnel`, type: `TUNNEL`
 
+> **Note**: SSH target credentials are stored separately from the connection settings in `data-sources.json`.
+
 | Property                 | Type    | Default | Description                                                            |
 |--------------------------|---------|---------|------------------------------------------------------------------------|
 | `host`                   | string  | -       | SSH server hostname or IP                                              |
 | `port`                   | integer | `22`    | SSH server port                                                        |
 | `authType`               | string  | -       | Auth method: `PASSWORD`, `PUBLIC_KEY`, or `AGENT`                      |
-| `user`                   | string  | -       | SSH username                                                           |
-| `password`               | string  | -       | SSH password. Used when `authType` is `PASSWORD`                       |
 | `keyPath`                | string  | -       | Path to the private key file. Used when `authType` is `PUBLIC_KEY`     |
-| `keyValue`               | string  | -       | Private key content as a string. Used when `authType` is `PUBLIC_KEY`  |
 | `implementation`         | string  | `jsch`  | SSH library: `jsch` or `sshj`                                          |
 | `bypassHostVerification` | boolean | `false` | Skip SSH host key verification                                         |
 | `shareTunnels`           | boolean | `false` | Reuse a single SSH tunnel across multiple connections to the same host |
@@ -85,7 +84,6 @@ Jump servers use indexed properties:
 >         "host": "db.internal.example.com",
 >         "port": 22,
 >         "authType": "PUBLIC_KEY",
->         "user": "sshuser",
 >         "keyPath": "${project.path}/Keys/id_rsa"
 >       }
 >     }
