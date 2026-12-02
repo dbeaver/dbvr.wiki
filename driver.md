@@ -28,8 +28,6 @@ others can be downloaded automatically when first used.
 > Driver IDs returned by this command are used in [`datasource create`](datasource-create), [`sql`](sql), and 
 > [`auth-models`](auth-models).
 
-<div></div>
-
 > **Tip**: Driver management in dbvr follows the same model as in DBeaver. For details on driver configuration, download
 > sources, and versions, see [Driver manager](https://dbeaver.com/docs/dbeaver/Driver-Manager/).
 

@@ -44,5 +44,5 @@ dbvr project delete Analytics
 Delete a project from a specific workspace:
 
 ```
-dbvr -data=/path/to/workspace project delete Analytics
+dbvr -data /path/to/workspace project delete Analytics
 ```

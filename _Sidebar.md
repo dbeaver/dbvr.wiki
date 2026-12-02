@@ -6,6 +6,7 @@
   - [License management](License-Management)
   - [Cheat sheet](Cheat-Sheet)
   - [Setting up dbvr with DBeaver](Setting-Up-dbvr-with-DBeaver)
+  - [Glossary](Glossary)
 - [Reference](Reference)
 - Commands
   - [import-license](import-license)

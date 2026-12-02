@@ -82,7 +82,7 @@ The distribution format depends on the operating system.
     ```
 
     > **Tip**: To run `dbvr` from any directory, add its installation directory to PATH manually, or use the helper
-    script `add-dbvr-pro-to-path.sh`. [Learn more](#add-dbvr-to-path)
+    script `add-dbvr-to-path.sh`. [Learn more](#add-dbvr-to-path)
 
 ### Add dbvr to PATH
 
@@ -92,8 +92,16 @@ To run `dbvr` from any directory, run the helper script once.
 2. Run:
 
     ```
-    /Applications/dbvr.app/Contents/MacOS/add-dbvr-pro-to-path.sh
+    /Applications/dbvr.app/Contents/MacOS/add-dbvr-to-path.sh
     ```
+
+<!-- PRO versions: [CE] start -->
+    > **Note**: For dbvr Community Edition, run:
+    >
+    > ```
+    > /Applications/dbvr-ce.app/Contents/MacOS/add-dbvr-ce-to-path.sh
+    > ```
+<!-- PRO versions: [CE] end -->
 
 3. Reload your shell configuration.
 

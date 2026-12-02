@@ -20,8 +20,8 @@ dbvr project list [-hV]
 
 List all projects available in the current workspace.
 
-The output includes project names that can be used with commands such as [`datasource create`](datasource-create), [`datasource update`](datasource-update), or other
-project-related operations.
+Use a project ID or name with `--project` to list its connections. For information on listing connections, see
+[`datasource list`](datasource-list).
 
 ## Example output
 
@@ -44,3 +44,9 @@ The table includes:
 - `NAME` - project name
 - `DEFAULT` - marked with `yes` if this is the default project. To change it, use [`project default`](project-default)
 - `DESCRIPTION` - optional project description
+
+To list connections in the sample `Test` project, run:
+
+```
+dbvr datasource list --project=Test
+```

@@ -24,6 +24,7 @@ interface.
   - [Installation](Installation)
   - [License management](License-Management)
   - [Cheat sheet](Cheat-Sheet)
+- ## [Glossary](Glossary)
 - ## [Reference](Reference)
 - ## Commands
   - ### [import-license](import-license)

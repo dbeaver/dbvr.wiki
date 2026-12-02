@@ -34,7 +34,7 @@ The output is returned in `JSON` format and reflects the exact state of the data
 
 Specify the datasource ID or name. The value must match an existing datasource in the active workspace.
 
-> **Tip**: Run [`datasource list`](datasource-list) and use the value from the `ID` column.
+> **Tip**: Run [`datasource list`](datasource-list) and use the value from the `ID` or `NAME` column.
 
 ## Options
 
@@ -44,40 +44,32 @@ Specify the datasource ID or name. The value must match an existing datasource i
 --project=<projectIdOrName>
 ```
 
-View the datasource from the specified project. Use this option if multiple projects exist and the datasource ID is not
-unique across them.
+View the datasource from the specified project. Specify its ID or name.
 
 > **Tip**: Run [`project list`](project-list) to see available projects.
 
 ## Example
 
+View the existing datasource named `pg-docs` in the `General` project:
+
 ```
-dbvr datasource view mysql8-18c10fd1718-55d1526e02eca585
+dbvr datasource view --project=General pg-docs
 ```
 
 Sample output:
 
 ```json
 {
-  "provider": "mysql-ee",
-  "driver": "mysql8",
-  "name": "MySQL - localhost",
+  "provider": "postgresql",
+  "driver": "postgres-jdbc",
+  "name": "pg-docs",
   "save-password": true,
-  "folder": "MySQL",
   "configuration": {
     "host": "localhost",
-    "port": "3306",
-    "url": "jdbc:mysql://localhost:3306/",
+    "port": "5432",
+    "database": "postgres",
     "configurationType": "MANUAL",
-    "home": "mysql_client",
-    "type": "dev",
-    "closeIdleConnection": false,
-    "config-profile": "db1",
-    "auth-model": "native"
-  },
-  "externalParametersConfig": {
-    "parametersConfigurationId": "4a520268-52eb-4af1-a6c5-9c843f8fa3a8",
-    "secretName": "dev/app/db/password"
+    "type": "dev"
   }
 }
 ```

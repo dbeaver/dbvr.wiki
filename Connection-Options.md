@@ -70,10 +70,12 @@ Provide a full datasource specification string. The specification is a list of `
 
 > **Example**:
 >
+> Quote the connection specification so the shell passes its `|` separators as one argument.
+>
 > ```
 > dbvr sql \
->   -con="driver=sqlite_ee|url=jdbc:sqlite:/path/to/Chinook.db" \
->   "select count(*) from Album;"
+>   -con='driver=postgres-jdbc|host=localhost|port=5432|database=postgres' \
+>   "SELECT id, name FROM (VALUES (101, 'John Doe'), (102, 'Maya Chen')) AS c(id, name) WHERE name = 'John Doe';"
 > ```
 
 ### --driver
@@ -95,10 +97,8 @@ connection.
 >   --driver=postgres-jdbc \
 >   --host=localhost \
 >   --port=5432 \
->   --database=testdb \
->   -u=admin \
->   -p=password \
->   "select * from public.orders limit 10;"
+>   --database=postgres \
+>   "SELECT id, name FROM (VALUES (101, 'John Doe'), (102, 'Maya Chen')) AS c(id, name) WHERE name = 'John Doe';"
 > ```
 
 #### --host
@@ -257,42 +257,59 @@ Parameter names must match the properties defined by the selected network handle
 
 > **Example**:
 >
+> Run a query through SSH with an encrypted private key. Create a private argument file at
+> `/absolute/path/ssh-query.args`. On POSIX systems, set its permissions to `0600` before adding secrets.
+> Replace the placeholders below and keep one argument per line:
+>
+> ```text
+> --driver=postgres-jdbc
+> --host=db.example.com
+> --port=5432
+> --database=testdb
+> --user=db_user
+> --password
+> "<database password>"
+> -net=ssh.host=ssh.example.com
+> -net=ssh.port=22
+> -net=ssh.user=ssh_user
+> -net=ssh.authType=PUBLIC_KEY
+> -net=ssh.keyPath=/absolute/path/id_ed25519
+> -net
+> "ssh.password=<private key passphrase>"
+> -net-save-pwd=false
+> "SELECT 1 AS ssh_ok"
 > ```
-> dbvr sql \
->   --driver=postgres-jdbc \
->   --host=localhost \
->   --port=5432 \
->   --database=testdb \
->   -u=admin \
->   -p=password \
->   -net=ssh.host=example.com \
->   -net=ssh.port=22 \
->   -net=ssh.user=app \
->   -net=ssh.authType=PASSWORD \
->   -net=ssh.password=secret \
->   "select * from public.orders limit 10;"
+>
+> For `PUBLIC_KEY`, `ssh.password` supplies the private key passphrase. Run the query with the argument file
+> so the database password and key passphrase aren't passed as command-line arguments:
+>
 > ```
+> dbvr sql @/absolute/path/ssh-query.args
+> ```
+>
+> The file contains plaintext secrets. Remove it after use.
 
 > **Example**:
+>
+> Create a datasource configuration with key-based SSH authentication. This command stores the configuration;
+> it doesn't test the connection or supply a database password or private key passphrase.
 >
 > ```
 > dbvr datasource create \
 >   --driver=postgres-jdbc \
 >   --name="PostgreSQL via SSH" \
->   --host=remote-db \
+>   --host=db.example.com \
 >   --database=testdb \
->   --user=app \
->   --password=secret \
->   -net=ssh.host=example.com \
+>   --user=db_user \
+>   -net=ssh.host=ssh.example.com \
 >   -net=ssh.port=22 \
->   -net=ssh.user=sshuser \
->   -net=ssh.authType=password \
->   -net=ssh.password=sshpass
+>   -net=ssh.user=ssh_user \
+>   -net=ssh.authType=PUBLIC_KEY \
+>   -net=ssh.keyPath=/absolute/path/id_ed25519 \
+>   -net-save-pwd=false
 > ```
 >
 > Each `-net` defines one property of the network handler configuration.
-
-<div></div>
 
 > **Tip**: Network handler configuration in dbvr follows the same model as in DBeaver. For SSH tunnel setup details,
 > see [SSH configuration](https://dbeaver.com/docs/dbeaver/SSH-Configuration/).

@@ -26,13 +26,13 @@ Work with projects in the current workspace.
 Projects help you organize datasources by context - for example separate production, staging, and development
 environments, or group connections by team or task.
 
-Each datasource belongs to a project, such as the default `General` project or a custom one you create.
+Each datasource belongs to a project. A new workspace starts with `General` as the default project.
+Without `--project`, `datasource list` and `datasource create` use the current default project.
+To change it, run [`project default`](project-default).
 
-> Projects can be referenced in commands like [`datasource create`](datasource-create), [
-> `datasource list`](datasource-list), [`datasource update`](datasource-update), [`sql`](sql), and [
-> `auth-models`](auth-models) using the `--project` option.
-
-<div></div>
+> Projects can be referenced in commands like [`datasource create`](datasource-create),
+> [`datasource list`](datasource-list), [`datasource update`](datasource-update), [`sql`](sql), and
+> [`auth-models`](auth-models) using the `--project` option.
 
 > **Tip**: Projects in dbvr use the same workspace structure as in DBeaver. For details, see [Projects](https://dbeaver.com/docs/dbeaver/Projects/).
 

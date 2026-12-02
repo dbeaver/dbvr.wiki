@@ -14,8 +14,6 @@ The `auth-model` field in a connection's `configuration` selects the authenticat
 > connection with `save-password: true`, dbvr encrypts the credentials and removes `auth-properties` from the file.
 > In a working connection you'll only see `auth-model` — the credentials are in the encrypted store.
 
-<div></div>
-
 > **Tip**: To pre-configure credentials in `data-sources.json` so connections authenticate automatically, see
 > [Pre-configure credentials](Pre-Configure-Credentials).
 

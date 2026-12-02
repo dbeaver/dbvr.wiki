@@ -59,8 +59,6 @@ dbvr sql [-hV]
 
 > **Tip**: You can also use [global options](Reference#global-options) with this command.
 
-<div></div>
-
 > **Tip**: SQL execution in dbvr follows the same engine and configuration model as in DBeaver. For UI-based query
 > execution, result export, and execution settings, see [SQL execution](https://dbeaver.com/docs/dbeaver/SQL-Execution/).
 
@@ -103,6 +101,14 @@ You can also provide credentials, network handlers, and driver-specific properti
 
 Read SQL from a file instead of passing a query argument.
 
+> **Example**:
+>
+> Run an existing SQL file. Replace `CONNECTION_NAME` with an existing datasource ID or name and `ABSOLUTE_FILE_PATH` with the full absolute path to your SQL file:
+>
+> ```
+> dbvr sql -ds="CONNECTION_NAME" -in="ABSOLUTE_FILE_PATH"
+> ```
+
 > **Tip**: You can read scripts not only from local files, but also from cloud storage. For configuration,
 > see [Configure cloud providers](Configure-Cloud-Providers). For usage examples,
 > see [Use cloud storage in SQL commands](#use-cloud-storage-in-sql-commands).
@@ -117,24 +123,21 @@ Print each SQL query above its result in the output.
 
 > **Example**:
 >
-> ```
+> ```bash
 > dbvr sql \
->   --driver=sqlite_ee \
->   --url=jdbc:sqlite:/path/to/Chinook.db \
+>   --driver=postgres-jdbc --host=localhost --port=5432 --database=postgres \
 >   --print-queries \
->   "select * from Album limit 3;"
+>   "SELECT id, name FROM (VALUES (101, 'John Doe'), (102, 'Maya Chen')) AS c(id, name) WHERE name = 'John Doe';"
 > ```
 >
-> Output:
+> Output (execution time varies):
 >
 > ```
-> select * from Album limit 3
-> |AlbumId|Title                                |ArtistId|
-> |-------|-------------------------------------|--------|
-> |1      |For Those About To Rock We Salute You|1       |
-> |2      |Balls to the Wall                    |2       |
-> |3      |Restless and Wild                    |2       |
-> Rows read: 3, (54ms)
+> SELECT id, name FROM (VALUES (101, 'John Doe'), (102, 'Maya Chen')) AS c(id, name) WHERE name = 'John Doe'
+> |id |name    |
+> |---|--------|
+> |101|John Doe|
+> Rows read: 1, (82ms)
 > ```
 
 ### --disable-status
@@ -149,23 +152,19 @@ Use this when you're piping output into another tool and don't want the extra li
 
 > **Example**:
 >
-> ```
+> ```bash
 > dbvr sql \
->   --driver=sqlite_ee \
->   --url=jdbc:sqlite:/path/to/Chinook.db \
+>   --driver=postgres-jdbc --host=localhost --port=5432 --database=postgres \
 >   --disable-status \
->   "select * from Album limit 3;"
+>   "SELECT id, name FROM (VALUES (101, 'John Doe'), (102, 'Maya Chen')) AS c(id, name) WHERE name = 'John Doe';"
 > ```
 >
 > Output:
 >
 > ```
-> select * from Album limit 3
-> |AlbumId|Title                                |ArtistId|
-> |-------|-------------------------------------|--------|
-> |1      |For Those About To Rock We Salute You|1       |
-> |2      |Balls to the Wall                    |2       |
-> |3      |Restless and Wild                    |2       |
+> |id |name    |
+> |---|--------|
+> |101|John Doe|
 > ```
 
 ### --output-format
@@ -192,6 +191,17 @@ Supported formats:
 
 Default: `txt`.
 
+> **Example**:
+>
+> Use `-format=json` with `--disable-status` to return the query result as pure JSON:
+>
+> ```bash
+> dbvr sql \
+>   --driver=postgres-jdbc --host=localhost --port=5432 --database=postgres \
+>   -format=json --disable-status \
+>   "SELECT product, total FROM (VALUES ('Aurora Desk Lamp', 89.98::numeric), ('Harbor Ceramic Mug', 52.00::numeric)) AS o(product, total);"
+> ```
+
 ### --output-format-parameters
 
 ```
@@ -202,14 +212,20 @@ Exporter options as a list of properties. Comma and space are delimiters.
 
 > **Example**:
 >
-> ```
+> ```bash
 > dbvr sql \
->   --driver=sqlite_ee \
->   --url=jdbc:sqlite:/path/to/Chinook.db \
+>   --driver=postgres-jdbc --host=localhost --port=5432 --database=postgres \
 >   -format=csv \
->   -op="delimiter=;" \
->   -out=orders.csv \
->   "select * from Album limit 3;"
+>   -op='delimiter=;' \
+>   "SELECT product, total FROM (VALUES ('Aurora Desk Lamp', 89.98::numeric), ('Harbor Ceramic Mug', 52.00::numeric)) AS o(product, total);"
+> ```
+>
+> CSV output excerpt (status line omitted):
+>
+> ```csv
+> "product";"total"
+> Aurora Desk Lamp;89.98
+> Harbor Ceramic Mug;52.00
 > ```
 
 ### -output-file
@@ -235,12 +251,8 @@ Write the execution result to a file.
 >   "select * from public.orders limit 10;"
 > ```
 
-<div></div>
-
 > **Tip**: Export formats and options use the same exporters as in DBeaver. For details on supported formats and
 > configuration, see [Data export](https://dbeaver.com/docs/dbeaver/Data-export/).
-
-<div></div>
 
 > **Tip**: You can write results not only to local files, but also to cloud storage. For configuration,
 > see [Configure cloud providers](Configure-Cloud-Providers). For usage examples,
@@ -257,22 +269,21 @@ instead of scanning text with `grep` or `awk`.
 
 > **Example**:
 >
-> ```
+> ```bash
 > dbvr sql \
->   -ds=pg-local \
+>   --driver=postgres-jdbc --host=localhost --port=5432 --database=postgres \
 >   --output-log=json \
->   "select * from orders limit 3;"
+>   "SELECT product, total FROM (VALUES ('Aurora Desk Lamp', 89.98::numeric), ('Harbor Ceramic Mug', 52.00::numeric)) AS o(product, total);"
 > ```
 >
-> Output:
+> Status output appears before the two-row result table. Execution time varies:
 >
 > ```
-> |id |product            |price|
-> |---|-------------------|-----|
-> |1  |Laptop stand       |51.25|
-> |2  |USB-C cable        |12.9 |
-> |3  |Mechanical keyboard|89   |
-> {"status":"ok","rows":3,"durationMs":76}
+> {"status":"ok","rows":2,"durationMs":144}
+> |product           |total|
+> |------------------|-----|
+> |Aurora Desk Lamp  |89.98|
+> |Harbor Ceramic Mug|52   |
 > ```
 
 ### --limit
@@ -285,43 +296,45 @@ Limit the number of fetched rows and optionally set an offset. Default: `1000`.
 
 > **Example**:
 >
-> ```
+> ```bash
 > dbvr sql \
->   --driver=postgres-jdbc \
->   --host=localhost \
->   --port=5432 \
->   --database=testdb \
->   -u=admin \
->   -p=password \
->   -format=json \
->   -l=20,10 \
->   "select * from public.orders;"
+>   --driver=postgres-jdbc --host=localhost --port=5432 --database=postgres \
+>   -l=1,2 \
+>   "SELECT id, name FROM (VALUES (101, 'John Doe'), (102, 'Maya Chen'), (103, 'Ana Silva')) AS c(id, name) ORDER BY id;"
+> ```
+>
+> Skip the first row and return the next two. Result rows (status line omitted):
+>
+> ```
+> |id |name     |
+> |---|---------|
+> |102|Maya Chen|
+> |103|Ana Silva|
 > ```
 
 ## Examples
 
-Run a query using an existing datasource:
+Run a query using an existing PostgreSQL datasource named `pg-local`:
+
+```bash
+dbvr sql -ds=pg-local "SELECT id, name FROM (VALUES (101, 'John Doe'), (102, 'Maya Chen')) AS c(id, name) WHERE name = 'John Doe';"
+```
+
+Run an existing SQL file using the placeholders described in the [`-input-file`](#-input-file) example:
 
 ```
-dbvr sql -ds=pg-local "select current_date;"
-```
-
-Run a script from a file:
-
-```
-dbvr sql -ds=pg-local -in=path/to/script.sql
+dbvr sql -ds="CONNECTION_NAME" -in="ABSOLUTE_FILE_PATH"
 ```
 
 Run with inline connection parameters:
 
-```
+```bash
 dbvr sql \
   --driver=postgres-jdbc \
   --host=localhost \
-  --database=testdb \
-  -u=admin \
-  -p=password \
-  "select * from users;"
+  --port=5432 \
+  --database=postgres \
+  "SELECT id, name FROM (VALUES (101, 'John Doe'), (102, 'Maya Chen')) AS c(id, name) WHERE name = 'John Doe';"
 ```
 
 Export results to CSV:

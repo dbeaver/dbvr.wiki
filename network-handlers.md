@@ -20,8 +20,6 @@ dbvr network-handlers [-hV] [--driver=<driverId>]
 
 > **Tip**: You can also use [global options](Reference#global-options) with this command.
 
-<div></div>
-
 > **Tip**: Network handler configuration in dbvr follows the same model as in DBeaver. For background,
 > see [Network configuration](https://dbeaver.com/docs/dbeaver/Network-configuration/).
 

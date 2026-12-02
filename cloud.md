@@ -13,7 +13,7 @@
 ## Synopsis
 
 ```
-dbvr cloud [-hV] [--debug-logs] [license=<licensePath>] [COMMAND]
+dbvr cloud [-hV] [--debug-logs] [-license <licensePath>] [COMMAND]
 ```
 
 > **Tip**: You can also use [global options](Reference#global-options) with this command.

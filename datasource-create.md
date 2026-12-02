@@ -37,8 +37,6 @@ dbvr datasource create [-hV] --driver=<driver>
 
 > **Tip**: You can also use [global options](Reference#global-options) with this command.
 
-<div></div>
-
 > **Tip**: You can create a connection in the DBeaver UI and then use it in dbvr. Both tools use the same workspace
 > format. For step-by-step instructions, see [Create connection](https://dbeaver.com/docs/dbeaver/Create-Connection/).
 
@@ -60,17 +58,11 @@ such as [`sql`](sql), [`datasource list`](datasource-list), or [`datasource upda
 
 ## Connection options
 
-Use connection settings to specify which database this command runs against.
-
-Connect in one of these ways:
-
-- use an existing datasource with `-ds` or `--datasource`
-- provide a full connection specification with `-con`, `-ds-spec`, `-connect`, or `--datasource-specification`
-- define a connection inline with `--driver` and connection parameters
+Define the new datasource inline with `--driver` and connection parameters.
 
 Include credentials, network handlers, and driver-specific properties if required.
 
-> For details on all connection settings, see [Connection options](Connection-Options).
+> For information on connection parameters, credentials, network handlers, and driver-specific properties, see [Connection options](Connection-Options).
 
 ## Options
 
@@ -80,24 +72,27 @@ Include credentials, network handlers, and driver-specific properties if require
 --project=<projectIdOrName>
 ```
 
-Store the datasource in the specified project. If not set, the datasource is created in the `General` project.
+Store the datasource in the specified project. If not set, the datasource is created in the current default project.
 
-> **Tip**: Run [`project list`](project-list) to see available projects.
+> **Tip**: Run [`project list`](project-list) to see available projects and identify the current default.
 
 ## Examples
 
-Create a basic PostgreSQL datasource:
+Create a basic PostgreSQL datasource in the `General` project. This example requires a local PostgreSQL server running on
+port `5432` with a `postgres` database. Add `--user` and `--password` if your server requires credentials.
 
 ```
 dbvr datasource create \
   --driver=postgres-jdbc \
-  --name=pg-local \
+  --name=pg-docs \
+  --project=General \
   --host=localhost \
   --port=5432 \
-  --database=testdb \
-  --user=app \
-  --password=secret
+  --database=postgres
 ```
+
+Run [`datasource list`](datasource-list#example) to find the datasource, then
+[`datasource view`](datasource-view#example) to inspect its configuration.
 
 Create a datasource in a specific project and folder:
 
@@ -124,19 +119,23 @@ dbvr datasource create \
   --password=secret
 ```
 
-Create a datasource with an SSH tunnel:
+Create a datasource configuration with key-based SSH authentication. This command stores the configuration;
+it doesn't test the connection or supply a database password or private key passphrase.
 
 ```
 dbvr datasource create \
   --driver=postgres-jdbc \
   --name=pg-ssh \
-  --host=remote-db \
+  --host=db.example.com \
   --database=testdb \
-  --user=app \
-  --password=secret \
-  -net=ssh.host=example.com \
+  --user=db_user \
+  -net=ssh.host=ssh.example.com \
   -net=ssh.port=22 \
-  -net=ssh.user=sshuser \
-  -net=ssh.authType=password \
-  -net=ssh.password=sshpass
+  -net=ssh.user=ssh_user \
+  -net=ssh.authType=PUBLIC_KEY \
+  -net=ssh.keyPath=/absolute/path/id_ed25519 \
+  -net-save-pwd=false
 ```
+
+For information on running a query with a private argument file containing the required credentials, see
+[Connection options](Connection-Options#-network-handler-param).

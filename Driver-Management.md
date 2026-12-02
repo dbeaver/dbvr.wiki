@@ -116,8 +116,6 @@ driver `.jar` with a `<library>` element. The library path can be a local file o
 > **Warning**: Add custom drivers under the `generic` provider. dbvr only loads drivers for providers already registered
 > in the application, so a driver placed under a new provider id is ignored.
 
-<div></div>
-
 > **Tip**: Set `url` to a template that uses variables like `{host}`, `{port}`, and `{database}`. dbvr fills these in
 > from your connection settings.
 

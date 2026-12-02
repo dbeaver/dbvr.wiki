@@ -31,7 +31,7 @@
 ## Synopsis
 
 ```
-dbvr [-hV] [--debug-logs] [--stateless] [-data=<path>] [license=<path>] [COMMAND]
+dbvr [-hV] [--debug-logs] [--stateless] [-data <path>] [-license <path>] [COMMAND]
 ```
 
 ## Description
@@ -45,7 +45,7 @@ and SQL execution.
 
     Show the help message and exit
 
-- `-V`, `--version` 
+- `-v`, `-V`, `--version` 
 
     Print the dbvr version and exit
 
@@ -53,11 +53,12 @@ and SQL execution.
 
     Enable debug logging. Logs are printed to the console
 
-- `-data=<path>` 
+- `-data <path>`
 
-    Specify the workspace directory
+    Specify the workspace directory for the current command. For information on workspace paths, see
+    [Workspace location](Workspace-Location#select-a-workspace).
 
-- `-license`, `license=<path>`
+- `-license <path>`, `license <path>`
 
     Use an external license file for the current command - useful in portable or containerized environments.
 
@@ -132,6 +133,7 @@ Organize datasources inside a workspace.
     - [`project create`](project-create)
     - [`project rename`](project-rename)
     - [`project delete`](project-delete)
+    - [`project default`](project-default)
 
 ### Cloud
 

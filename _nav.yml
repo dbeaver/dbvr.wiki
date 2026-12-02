@@ -6,6 +6,7 @@ nav:
     - License management: License-Management.md
     - Cheat sheet: Cheat-Sheet.md
     - Setting up dbvr with DBeaver: Setting-Up-dbvr-with-DBeaver.md
+    - Glossary: Glossary.md
   - Reference: Reference.md
   - Commands:
     - import-license: import-license.md

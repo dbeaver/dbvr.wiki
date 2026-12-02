@@ -27,7 +27,7 @@ dbvr import-license -in=path/to/license.txt
 ### Use external license file without importing
 
 ```
-dbvr -license=/opt/dbvr/license.txt project list
+dbvr -license /opt/dbvr/license.txt project list
 ```
 
 > See [global options](Reference#global-options).
@@ -119,16 +119,16 @@ dbvr datasource list
 
 ## Execute SQL
 
-Run a query using an existing datasource:
+Run a query using an existing PostgreSQL datasource named `pg-local` in the `General` project:
 
 ```
-dbvr sql -ds=pg-test "select current_date;"
+dbvr sql --project=General -ds=pg-local 'SELECT current_database() AS database_name;'
 ```
 
-Run SQL from a file:
+Run an existing SQL file. Replace `CONNECTION_NAME` with an existing datasource ID or name and `ABSOLUTE_FILE_PATH` with the full absolute path to your SQL file:
 
 ```
-dbvr sql -ds=pg-test -in=path/to/script.sql
+dbvr sql -ds="CONNECTION_NAME" -in="ABSOLUTE_FILE_PATH"
 ```
 
 Run with inline connection:
@@ -137,10 +137,9 @@ Run with inline connection:
 dbvr sql \
   --driver=postgres-jdbc \
   --host=localhost \
-  --database=testdb \
-  --user=app \
-  --password=secret \
-  "select * from users;"
+  --port=5432 \
+  --database=postgres \
+  "SELECT id, name FROM (VALUES (101, 'John Doe'), (102, 'Maya Chen')) AS c(id, name) WHERE name = 'John Doe';"
 ```
 
 > See [`sql`](sql).

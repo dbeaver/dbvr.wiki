@@ -6,7 +6,6 @@
 - [Description](#description)
 - [Options](#options)
   - [--provider](#--provider)
-  - [--show-disabled](#--show-disabled)
   - [--show-properties](#--show-properties)
 - [Example](#example)
 <!-- END doctoc -->
@@ -15,8 +14,7 @@
 ## Synopsis
 
 ```
-dbvr driver list [-hV] [--show-disabled]
-                       [--show-properties]
+dbvr driver list [-hV] [--show-properties]
                        [--provider=<providerId>]
 ```
 
@@ -26,9 +24,7 @@ dbvr driver list [-hV] [--show-disabled]
 
 Show the list of database drivers supported by dbvr.
 
-The output is grouped by provider and includes provider name and ID, driver ID, status, and description.
-
-> By default, only enabled drivers are displayed.
+The output is grouped by provider.
 
 ## Options
 
@@ -45,16 +41,8 @@ Use this option to display only drivers that belong to a specific provider.
 > **Example**:
 >
 > ```
-> dbvr driver list --provider=athena_pro
+> dbvr driver list --provider=postgresql
 > ```
-
-### --show-disabled
-
-```
---show-disabled
-```
-
-Include disabled drivers in the output.
 
 ### --show-properties
 
@@ -62,34 +50,30 @@ Include disabled drivers in the output.
 --show-properties
 ```
 
-Show driver properties.
-
-For each driver, the output includes provider name and ID, driver ID, status, description, and a list of properties
-defined by the driver.
+Show property details, including property IDs, for each driver.
 
 ## Example
 
 ```
-dbvr driver list
+dbvr driver list --provider=postgresql
 ```
 
 Sample output:
 
 ```
-Provider: PostgreSQL (postgresql)
-  Driver ID: postgres-jdbc, Status: Enabled, Description: PostgreSQL standard driver
-  Driver ID: postgres-timescale-jdbc, Status: Enabled, Description: Timescale JDBC driver
-
-Provider: MySQL (mysql)
-  Driver ID: mysql8, Status: Enabled, Description: Driver for MySQL 8 and later
-
-Provider: SQLite (PRO) (sqlite-ee)
-  Driver ID: sqlite_ee, Status: Enabled, Description: SQLite JDBC driver
+postgresql (PostgreSQL)
+    postgres-cockroach-jdbc (CockroachDB)
+    postgres-cratedb-jdbc (CrateDB)
+    postgres-materialize-jdbc (Materialize)
+    postgres-jdbc (PostgreSQL)
+    postgres-risingwave-jdbc (RisingWave)
+    postgres-timescale-jdbc (TimescaleDB)
+    yellowbrick-jdbc (Yellowbrick)
+    postgres-yugabytedb-jdbc (YugabyteDB)
 ```
 
-The output is grouped by provider. For each provider, dbvr prints:
+For each provider, dbvr prints:
 
-- provider name and provider ID
-- driver ID
-- status
-- description
+- The provider ID followed by its name in parentheses.
+- Each driver ID followed by its name in parentheses, with a `[Disabled]` suffix for disabled drivers.
+- Driver property details when you use `--show-properties`.
