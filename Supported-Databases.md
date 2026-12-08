@@ -36,6 +36,7 @@ databases, including relational databases, NoSQL systems, and cloud databases.
 | ClickHouse                    | `com_clickhouse`, `yandex_clickhouse` |
 | Cloudera Impala               | `cloudera_impala`                     |
 | Cloudberry                    | `cloudberry-jdbc`                     |
+| Cloudflare D1                 | `cloudflare_d1_jdbc`                  |
 | CloudSQL - MySQL              | `gcp-mysql-jdbc`                      |
 | CloudSQL - PostgreSQL         | `gcp-postgres-jdbc`                   |
 | CloudSQL - SQL Server         | `gcp-sqlserver-jdbc`                  |
@@ -79,6 +80,7 @@ databases, including relational databases, NoSQL systems, and cloud databases.
 | Google BigQuery               | `google_bigquery_jdbc_pro`            |
 | Google Cloud Bigtable         | `bigtable`                            |
 | Google Cloud Spanner          | `spanner_jdbc_official`               |
+| Google Sheets                 | `googlesheets`                        |
 | Greenplum                     | `greenplum-jdbc`                      |
 | Greengage                     | `greengage-jdbc`                      |
 | GreptimeDB                    | `greptime`                            |
@@ -104,6 +106,7 @@ databases, including relational databases, NoSQL systems, and cloud databases.
 | Keyspaces                     | `keyspaces`                           |
 | Kingbase                      | `kingbase-jdbc`                       |
 | Machbase                      | `machbase`                            |
+| Manticore Search              | `manticore`                           |
 | MariaDB                       | `mariaDB`                             |
 | Materialize                   | `postgres-materialize-jdbc`           |
 | MaxDB                         | `sap_maxdb`                           |
@@ -131,6 +134,7 @@ databases, including relational databases, NoSQL systems, and cloud databases.
 | OrientDB                      | `orientdb_jdbc`                       |
 | Parquet                       | `parquet`                             |
 | Pervasive SQL                 | `pervasive_jdbc`                      |
+| PolarDB-X                     | `polardbx`                            |
 | PostgreSQL                    | `postgres-jdbc`                       |
 | PrestoDB                      | `presto_jdbc`                         |
 | PrestoSQL                     | `prestosql_jdbc`                      |
@@ -159,6 +163,7 @@ databases, including relational databases, NoSQL systems, and cloud databases.
 | TDengine Cloud                | `tdengine_cloud`                      |
 | Teradata                      | `teradata`                            |
 | TiDB                          | `tidb`                                |
+| TiDB Cloud Lake               | `tidblake`                            |
 | TimescaleDB                   | `postgres-timescale-jdbc`             |
 | Timestream                    | `timestream`                          |
 | TimechoDB                     | `timechoDB`                           |
@@ -166,9 +171,11 @@ databases, including relational databases, NoSQL systems, and cloud databases.
 | Timeplus Proton               | `timeplus_proton`                     |
 | Valkey                        | `valkey_jedis`                        |
 | Trino                         | `trino_jdbc`                          |
+| VeloDB                        | `velodb`                              |
 | Vertica                       | `vertica-pro`                         |
 | Virtuoso                      | `virtuoso_opensource`                 |
 | XLSX                          | `xlsx`                                |
+| YashanDB                      | `yashandb`                            |
 | Yellowbrick                   | `yellowbrick-jdbc`                    |
 | Yugabyte CQL                  | `cql`                                 |
 | YugabyteDB                    | `postgres-yugabytedb-jdbc`            |
